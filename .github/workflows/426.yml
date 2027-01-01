@@ -1,0 +1,10 @@
+name: "426"
+on:
+  pull_request:
+    branches: ["426-base"]
+jobs:
+  check-426:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: "test ! -e FAIL"
