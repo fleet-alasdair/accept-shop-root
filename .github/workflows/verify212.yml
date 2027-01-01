@@ -1,12 +1,11 @@
 name: Verify212
 on:
-  pull_request:
-    branches: [main]
+  push:
+    branches: ["trial212-*"]
 permissions:
   contents: read
 jobs:
   check212:
-    if: startsWith(github.head_ref, 'trial212-')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
