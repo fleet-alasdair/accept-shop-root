@@ -1,0 +1,18 @@
+name: Verify212
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check212:
+    if: startsWith(github.head_ref, 'trial212-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          sleep 20
+          if test -f FAIL; then
+            echo "marker212 retry ${{ github.run_attempt }}"
+            exit 1
+          fi
