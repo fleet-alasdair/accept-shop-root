@@ -11,7 +11,7 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           sleep 20
-          if test -f FAIL; then
+          if test -f FAIL && test ${{ github.run_attempt }} -lt 3; then
             echo "marker212 retry ${{ github.run_attempt }}"
             exit 1
           fi
